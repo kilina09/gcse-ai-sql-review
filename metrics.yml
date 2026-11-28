@@ -1,0 +1,20 @@
+# Metric definitions for GCSE English Language tracking.
+# Any query or dashboard reporting these metrics must follow them.
+
+question_key:
+  description: A question is identified by paper AND question number.
+  example: Paper 1 Q3 (structure, /8) and Paper 2 Q3 (language, /12) are different questions.
+
+level4_answer:
+  description: An answer whose mark is at or above the Level 4 lower boundary for that question.
+  source_of_boundary: questions.level4_min (AQA English Language 8700 mark scheme)
+  note: Never use one fixed mark across questions with different maxima.
+
+level4_share:
+  description: Share of students whose LATEST answer to a question in the period is Level 4.
+  grain: student x question
+  include:
+    - answers.source = 'student'
+  exclude:
+    - answers.source = 'model_answer'
+  reason_for_latest: Measures where each student is now; students who practise more do not count more.
