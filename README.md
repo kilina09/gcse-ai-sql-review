@@ -1,4 +1,4 @@
-# Reviewing AI-generated SQL on GCSE English Language data
+# Reviewing AI-generated SQL on GCSE English Language Data
 
 AI assistants now write most analytical SQL. The analyst reads it and checks that it measures the right thing.
 
@@ -17,7 +17,7 @@ Every error is a domain error: question keys, mark schemes, the unit of analysis
 | `sql/02_reviewed.sql` | Corrected query, each fix tagged F1–F4 |
 | `metrics.yml` | Definitions: question key, Level 4 answer, Level 4 share |
 | `REVIEW.md` | Findings, their effect, and how each was found |
-| `compare.py` | Runs both queries and the diagnostics |
+| `compare.py` | Runs all three queries and the diagnostics |
 
 ## Run
 
