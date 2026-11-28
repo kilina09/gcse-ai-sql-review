@@ -16,7 +16,7 @@ def show(title, sql):
         print("  ".join(f"{v:>24}" if cols[i] == "focus" else f"{v!s:>11}" for i, v in enumerate(r)))
 
 
-for name in ["01_ai_generated.sql", "02_reviewed.sql"]:
+for name in ["01_ai_generated.sql", "03_ai_with_schema.sql", "02_reviewed.sql"]:
     show(name, (root / "sql" / name).read_text())
 
 q = lambda s: con.execute(s).fetchone()[0]

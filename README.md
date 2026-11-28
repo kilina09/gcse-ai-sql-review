@@ -13,6 +13,7 @@ Every error is a domain error: question keys, mark schemes, the unit of analysis
 |---|---|
 | `data/build_db.py` | Builds `gcse.db` (SQLite, synthetic, coded students, no personal data) |
 | `sql/01_ai_generated.sql` | Query as returned by the assistant |
+| `sql/03_ai_with_schema.sql` | Test 2: query returned when the prompt included the schema |
 | `sql/02_reviewed.sql` | Corrected query, each fix tagged F1–F4 |
 | `metrics.yml` | Definitions: question key, Level 4 answer, Level 4 share |
 | `REVIEW.md` | Findings, their effect, and how each was found |

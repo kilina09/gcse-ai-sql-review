@@ -49,3 +49,40 @@ All diagnostics run with `python compare.py`.
 - Latest attempt or best attempt? Latest shows the current state; best shows what a student can reach.
 - Progress needs a separate metric: first versus latest attempt per student.
 - Q1 has no levels and Q5 splits content (/24) and technical accuracy (/16). Both need their own definitions before inclusion.
+
+---
+
+# Test 2: prompt with schema
+
+**Query under review:** `sql/03_ai_with_schema.sql`
+
+The second prompt gave the assistant the table and column names, the term dates and the same question.
+The assistant saw `paper`, `level4_min` and `source`, but no values and no explanation.
+
+## Result
+
+| Question | Test 1 (no schema) | Test 2 (schema) | Reviewed |
+|---|---:|---:|---:|
+| P1 Q3 Structure | 47.9% | 4.5% | 7.1% |
+| P2 Q3 Language | 47.9% | 13.0% | 14.3% |
+| P1 Q2 Language | 35.3% | 25.0% | 28.6% |
+| P2 Q4 Comparison | 99.1% | 31.8% | 42.9% |
+| P1 Q4 Evaluation | 99.1% | 36.2% | 42.9% |
+| P2 Q2 Summary | 35.3% | 38.9% | 57.1% |
+
+The weakest question is now correct. The figures and the middle of the ranking are not.
+
+## Findings
+
+| # | Test 2 | Comment |
+|---|---|---|
+| F1 | Fixed | The schema showed two key columns. The join uses both. |
+| F2 | Fixed | The column name `level4_min` carried the rule. |
+| F3 | Not fixed | Counts attempts (44–58 per question), not 14 students. The assistant's own advice, `HAVING COUNT(*) >= 5`, treats the answer as the unit. Frequent practisers pull shares down with early weak attempts: P2 Q2 shows 38.9% against 57.1%. |
+| F4 | Fixed by accident | No filter on `source`. The assistant guessed values such as mock or homework and did not anticipate model answers. The join to `students` drops `S00` because the tutor's code is not in that table. Adding `S00` to `students` would bring the model answers back with no change to the query. |
+
+## Observations
+
+- A schema fixes errors that column names can explain. It does not fix errors that live in a teaching decision, such as the unit of analysis.
+- A correct headline is weak evidence of a correct query. F3 changes every row except the one the question asked about.
+- F4 shows a separate risk: a query right for the wrong reason breaks when the data changes, not when the code does.
